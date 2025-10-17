@@ -1,0 +1,184 @@
+html, body{
+    margin: 0;
+    padding: 0;
+}
+
+.navbar{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    background-color: #f8f9fb;
+    margin-top: 0px;
+    padding-left: 50px;
+    border-top: 3px solid #e0e2e1;
+}
+
+.nav-title{
+    color: #241501;
+}
+
+.products-btn,
+.customers-btn,
+.orders-btn,
+.reports-btn{
+    border: 0px;
+    background-color: #f8f9fb;
+    color: #847f7c;
+}
+
+.products{
+    margin-top: 10px;
+}
+
+.products-header{
+    display: flex;
+    justify-content: space-between;
+    padding-left: 50px;
+    padding-right: 50px;
+    align-items: center;
+}
+
+.show-filter-btn{
+    background-color: white;
+    color: #669292;
+    border: 2px solid #669292;
+    border-radius: 5px;
+    height: 40px;
+}
+
+.create-new-product-btn-container{
+    padding-left: 50px;
+}
+
+.create-new-product-btn{
+    background-color: #3c78ff;
+    color: white;
+    border-radius: 5px;
+    border: 0px;
+    padding: 10px 10px 10px 10px;
+}
+
+.products-container{
+    margin-top: 25px;
+    padding-left: 50px;
+    padding-right: 50px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: left;
+  
+}
+
+th {
+  background-color: #f2f2f2;
+}
+
+.actions-btns{
+    display: flex;
+    gap: 5px;
+}
+
+.edit-btn{
+    border-radius: 5px;
+    border: 0;
+    background-color: #6c767d;
+    color: white;
+    padding: 10px 10px 10px 10px;
+}
+
+.delete-btn{
+    border-radius: 5px;
+    border: 0;
+    background-color: #d43f49;
+    color: white;
+    padding: 10px 10px 10px 10px;
+    
+}
+
+#add-new-product-overlay{
+    position: fixed;
+    display: none;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 2;
+    align-content: center;
+    
+    
+    
+    
+}
+
+#new-product-container{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 25%;
+    height:  50%;
+    padding: 10px 10px 10px 10px;
+    border-radius: 5px;
+    background-color: white;
+    margin-left: 35%;
+}
+
+.header-container{
+    border-bottom: 2px solid #e1e1e1;
+}
+
+.inputs-container{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.add-product-btn{
+    width: 20%;
+    border: 0;
+    background-color: #38aa43;
+    color: white;
+    border-radius: 3px;
+    padding: 8px 5px 8px 5px;
+}
+
+.close-btn-containter{
+    display: flex;
+    flex-direction: column;
+    border-top: 2px solid #e1e1e1;
+}
+
+.close-btn{
+    width: 10%;
+    border: 0;
+    background-color: #d34048;
+    color: white;
+    border-radius: 3px;
+    padding: 8px 5px 8px 5px;
+    align-self: flex-end;
+    margin-top: 10px;
+    
+}
+
+.footer {
+  position: fixed;
+  left: 0px;
+  bottom: 0;
+  width: 100%;
+  border-top: 2px solid #dddddd;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 50px;
+}
