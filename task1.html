@@ -9,12 +9,12 @@
 <body>
     <div class="navbar">
         <p class="nav-title">Online Shop Admin</p>
-        <button class="products-btn">Products</button>
-        <button class="customers-btn">Customers</button>
-        <button class="orders-btn">Orders</button>
-        <button class="reports-btn">Reports</button>
+        <button class="products-btn" onclick="displayProducts()">Products</button>
+        <button class="customers-btn" onclick="comingSoon('Customers')">Customers</button>
+        <button class="orders-btn" onclick="comingSoon('Orders')">Orders</button>
+        <button class="reports-btn" onclick="comingSoon('Reports')">Reports</button>
     </div>
-    <div class="products">
+    <!-- <div class="products">
         <div class="products-header">
             <h1>Products</h1>
             <button class="show-filter-btn">Show Filter</button>
@@ -24,7 +24,7 @@
         </div>
     </div>
     <div class="products-container">
-        <table>
+        <table id="table">
         <thead>
           <tr>
             <th>Product Name</th>
@@ -34,13 +34,13 @@
             <th>Modified Date</th>
             <th>Actions</th>
           </tr>
+          
         </thead>
-        <tbody id="table-body"></tbody>
       </table>
-    </div>
-    <div id="add-new-product-overlay">
-
-    </div>
+    </div> -->
+    <div id="add-new-product-overlay"></div>
+    <div id="edit-product-overlay"></div>
+    <div id="coming-soon-page"></div>
     <div class="footer">
         © 2025 - Online Shop - Privacy
     </div>

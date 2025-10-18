@@ -29,21 +29,19 @@ const products_starter = [
     }
 ] 
 
-const tableBody = document.getElementById("table-body");
-
 localStorage.setItem("products", JSON.stringify(products_starter));
-
 let products = JSON.parse(localStorage.getItem("products"))
 
-console.log(products)
-
-function renderTable() {
-    // tableBody.innerHTML = "";
+function renderTable(prods) {
     let isGrey = true;
 
-    for (let i = 0; i < products.length; i++) {
+    const table = document.getElementById("table")
+    const tableBody = document.getElementById('table-body');
+
+    for (let i = 0; i < prods.length; i++) {
         isGrey = !isGrey;
         const tr = document.createElement("tr");
+        tr.id = 'table-tr'
         const productNameTd = document.createElement("td");
         const productNumberTd = document.createElement("td");
         const colourTd = document.createElement("td");
@@ -54,13 +52,21 @@ function renderTable() {
         const editBtn = document.createElement("button");
         editBtn.className = "edit-btn";
         const deleteBtn = document.createElement("button");
-        deleteBtn.className = "delete-btn";  
+        deleteBtn.className = "delete-btn"; 
+        
+        deleteBtn.addEventListener("click", ()=>{
+            deleteProduct(prods[i].productNumber)
+        })
 
-        productNameTd.innerText = products[i].productName;
-        productNumberTd.innerText = products[i].productNumber;
-        colourTd.innerText = products[i].colour;
-        listPriceTd.innerText = products[i].listPrice;
-        modifiedDateTd.innerText = products[i].modifiedDate;
+        editBtn.addEventListener("click", ()=>{
+            createEditProductOverlay(i)
+        })
+
+        productNameTd.innerText = prods[i].productName;
+        productNumberTd.innerText = prods[i].productNumber;
+        colourTd.innerText = prods[i].colour;
+        listPriceTd.innerText = prods[i].listPrice;
+        modifiedDateTd.innerText = prods[i].modifiedDate;
         editBtn.innerText = "Edit";
         deleteBtn.innerText = "Delete";
 
@@ -78,7 +84,7 @@ function renderTable() {
         tr.appendChild(actionsTd);
         tableBody.appendChild(tr);
     }
-
+    table.appendChild(tableBody)
 };
 
 function clickedAddProduct(){
@@ -92,24 +98,30 @@ function clickedAddProduct(){
     inputDiv.className = 'inputs-container'
     const nameLabel = document.createElement('label')
     const inputName = document.createElement('input')
+    inputName.id = 'name-input'
     const numberLabel = document.createElement('label')
     const inputNumber = document.createElement('input')
+    inputNumber.id = 'number-input'
     const colourLabel = document.createElement('label')
     const inputColour = document.createElement('input')
+    inputColour.id = 'colour-input'
     const listPriceLabel = document.createElement('label')
     const inputlistPrice = document.createElement('input')
+    inputlistPrice.id = 'list-price-input'
     const selectDateLabel = document.createElement('label')
     const inputSelectDate = document.createElement('input')
+    inputSelectDate.id = 'select-date-input'
 
     const addProductBtn = document.createElement('button')
     addProductBtn.className = 'add-product-btn'
+    addProductBtn.id = 'add-product-btn-id'
     addProductBtn.innerText = "Add Product"
-
 
     const closeDiv = document.createElement('div')
     closeDiv.className = "close-btn-containter"
     const closeBtn = document.createElement('button')
     closeBtn.className = 'close-btn'
+    closeBtn.id = 'close-btn-id'
     closeBtn.innerText = "Close"
 
     inputName.type = 'text'
@@ -132,7 +144,6 @@ function clickedAddProduct(){
     inputlistPrice.placeholder = "Enter Price"
     inputSelectDate.placeholder = "dd/mm/yyyy"
 
-
     headerDiv.appendChild(header)
 
     inputDiv.appendChild(nameLabel)
@@ -154,35 +165,338 @@ function clickedAddProduct(){
     newProductDiv.appendChild(closeDiv)
 
     addProductOverlay.appendChild(newProductDiv)
-
-}
-
-function createAddProductOverlay() {
-    const overlay = document.getElementById("add-new-product-overlay");
-    
-    overlay.style.display = "block";
-    clickedAddProduct();
-}
-
-function clearAddProductOverlay(){
-    
 }
 
 function turnOffAddProductOverlay(){
     document.getElementById("add-new-product-overlay").style.display = "none";
-    const addNewProductContainer = document.getElementById("new-product-container");
-    addNewProductContainer.remove();
+    document.getElementById("new-product-container").remove();
 }
 
-renderTable();
+function createAddProductOverlay() {
+    const overlay = document.getElementById("add-new-product-overlay");
+    overlay.style.display = "block";
+    
+    clickedAddProduct();
+    
+    document.getElementById('add-product-btn-id').addEventListener("click", addNewProduct)
 
-const overlay = document.getElementById("add-new-product-overlay");
-const addNewProductContainer = document.getElementById("new-product-container");
-overlay.addEventListener("click", turnOffAddProductOverlay);
-addNewProductContainer.addEventListener("click", (e)=>{
-    e.preventDefault();
-    e.stopPropagation()
-})
+    overlay.addEventListener("click", turnOffAddProductOverlay);
+    const addNewProductContainer = document.getElementById("new-product-container");
+    addNewProductContainer.addEventListener("click", (e) => {
+        e.stopPropagation();
+    });
+
+    const closeBtn = document.getElementById('close-btn-id')
+    closeBtn.addEventListener("click", turnOffAddProductOverlay)
+}
+
+function clearTable(){
+    const oldTbody = document.getElementById("table-body").remove()
+    if (oldTbody) oldTbody.remove();
+
+    const newTbody = document.createElement("tbody");
+    newTbody.id = "table-body";
+    document.getElementById("table").appendChild(newTbody);
+}
+
+function addNewProduct(){
+    const nameInput = document.getElementById('name-input')
+    const numberInput = document.getElementById('number-input')
+    const colourInput = document.getElementById('colour-input')
+    const listPriceInput = document.getElementById('list-price-input')
+    const selectDateInput = document.getElementById('select-date-input')
+
+    if (nameInput.value == "" ||
+        numberInput.value == "" ||
+        colourInput.value == "" ||
+        listPriceInput.value == "" ||
+        selectDateInput.value == ""
+    ){ 
+        alert("All fields must be filled in")
+    } else {
+        const newProduct = {
+            productName: nameInput.value,
+            productNumber: numberInput.value,
+            colour: colourInput.value,
+            listPrice: listPriceInput.value,
+            modifiedDate: selectDateInput.value,
+        };
+    
+        products.push(newProduct)
+        localStorage.setItem("products", JSON.stringify(products));
+    
+        console.log(products)
+        turnOffAddProductOverlay()
+        clearTable()
+        renderTable(products) 
+    }
+}
+
+function deleteProduct(productNumber){
+    products = products.filter((product)=>product.productNumber != productNumber)
+    localStorage.setItem("products", JSON.stringify(products));
+    clearTable()
+    renderTable(products) 
+}
+
+function turnOffEditProductOverlay(){
+    document.getElementById("edit-product-overlay").style.display = "none";
+    document.getElementById("edit-product-container").remove();
+}
+
+function clickedEditProduct(productIndex) {
+    const editProductOverlay = document.getElementById('edit-product-overlay')
+    const editProductDiv = document.createElement("div")
+    editProductDiv.id = "edit-product-container"
+    const headerDiv = document.createElement("div")
+    headerDiv.className = 'header-container'
+    const header = document.createElement('h2')
+    const inputDiv = document.createElement('div')
+    inputDiv.className = 'inputs-container'
+    const nameLabel = document.createElement('label')
+    const inputName = document.createElement('input')
+    inputName.id = 'name-input'
+    const numberLabel = document.createElement('label')
+    const inputNumber = document.createElement('input')
+    inputNumber.id = 'number-input'
+    const colourLabel = document.createElement('label')
+    const inputColour = document.createElement('input')
+    inputColour.id = 'colour-input'
+    const listPriceLabel = document.createElement('label')
+    const inputlistPrice = document.createElement('input')
+    inputlistPrice.id = 'list-price-input'
+    const selectDateLabel = document.createElement('label')
+    const inputSelectDate = document.createElement('input')
+    inputSelectDate.id = 'select-date-input'
+
+    const editProductBtn = document.createElement('button')
+    editProductBtn.className = 'add-product-btn'
+    editProductBtn.id = 'add-product-btn-id'
+    editProductBtn.innerText = "Edit Product"
+
+    const closeDiv = document.createElement('div')
+    closeDiv.className = "close-btn-containter"
+    const closeBtn = document.createElement('button')
+    closeBtn.className = 'close-btn'
+    closeBtn.id = 'close-btn-id'
+    closeBtn.innerText = "Close"
+
+    inputName.type = 'text'
+    inputNumber.type = 'text'
+    inputColour.type = 'text'
+    inputlistPrice.type = 'number'
+    inputSelectDate.type = 'date'
+
+    header.innerText = "Edit Product"
+    nameLabel.innerText = "Name"
+    numberLabel.innerText = "Product Number"
+    colourLabel.innerText = "Colour"
+    listPriceLabel.innerText = "List Price"
+    selectDateLabel.innerText = "Select Date"
+
+    const productToEdit = products[productIndex]
+    inputName.value = productToEdit.productName
+    inputNumber.value = productToEdit.productNumber
+    inputColour.value = productToEdit.colour
+    inputlistPrice.value = productToEdit.listPrice
+    inputSelectDate.value = productToEdit.modifiedDate
+
+    headerDiv.appendChild(header)
+
+    inputDiv.appendChild(nameLabel)
+    inputDiv.appendChild(inputName)
+    inputDiv.appendChild(numberLabel)
+    inputDiv.appendChild(inputNumber)
+    inputDiv.appendChild(colourLabel)
+    inputDiv.appendChild(inputColour)
+    inputDiv.appendChild(listPriceLabel)
+    inputDiv.appendChild(inputlistPrice)
+    inputDiv.appendChild(selectDateLabel)
+    inputDiv.appendChild(inputSelectDate)
+    inputDiv.appendChild(editProductBtn)
+
+    closeDiv.appendChild(closeBtn)
+
+    editProductDiv.appendChild(headerDiv)
+    editProductDiv.appendChild(inputDiv)
+    editProductDiv.appendChild(closeDiv)
+
+    editProductOverlay.appendChild(editProductDiv)
+}
+
+function createEditProductOverlay(productIndex) {
+    const overlay = document.getElementById("edit-product-overlay");
+    overlay.style.display = "block";
+    
+    clickedEditProduct(productIndex);
+    
+    document.getElementById('add-product-btn-id').addEventListener("click", () => saveEditedProduct(productIndex));
+
+    overlay.addEventListener("click", turnOffEditProductOverlay);
+    const editProductContainer = document.getElementById("edit-product-container");
+    editProductContainer.addEventListener("click", (e) => {
+        e.stopPropagation();
+    });
+
+    const closeBtn = document.getElementById('close-btn-id')
+    closeBtn.addEventListener("click", turnOffEditProductOverlay)
+}
+
+function saveEditedProduct(productIndex){
+    const nameInput = document.getElementById('name-input')
+    const numberInput = document.getElementById('number-input')
+    const colourInput = document.getElementById('colour-input')
+    const listPriceInput = document.getElementById('list-price-input')
+    const selectDateInput = document.getElementById('select-date-input')
+
+    if (nameInput.value == "" ||
+        numberInput.value == "" ||
+        colourInput.value == "" ||
+        listPriceInput.value == "" ||
+        selectDateInput.value == ""
+    ){ 
+        alert("All fields must be filled in")
+    } else {
+        products[productIndex] = {
+            productName: nameInput.value,
+            productNumber: numberInput.value,
+            colour: colourInput.value,
+            listPrice: listPriceInput.value,
+            modifiedDate: selectDateInput.value,
+        };
+    
+        localStorage.setItem("products", JSON.stringify(products));
+    
+        console.log(products)
+        turnOffEditProductOverlay()
+        clearTable()
+        renderTable(products) 
+    }
+}
+
+function clearComingSoonPage(){
+    const title = document.getElementById('title')
+    const container = document.getElementById('container')
+    if (title != null && container != null){
+        title.remove()
+        container.remove()
+    }
+}
+
+function createProductsSkeleton(){
+    const productsDiv = document.createElement("div");
+    productsDiv.className = "products";
+    productsDiv.id = "products";
 
 
+    const headerDiv = document.createElement("div");
+    headerDiv.className = "products-header";
 
+    const h1 = document.createElement("h1");
+    h1.textContent = "Products";
+
+    const showFilterBtn = document.createElement("button");
+    showFilterBtn.className = "show-filter-btn";
+    showFilterBtn.textContent = "Show Filter";
+
+    headerDiv.appendChild(h1);
+    headerDiv.appendChild(showFilterBtn);
+
+    const createBtnContainer = document.createElement("div");
+    createBtnContainer.className = "create-new-product-btn-container";
+
+    const createBtn = document.createElement("button");
+    createBtn.className = "create-new-product-btn";
+    createBtn.textContent = "Create New Product";
+    createBtn.setAttribute("onclick", "createAddProductOverlay()");
+
+    createBtnContainer.appendChild(createBtn);
+
+    productsDiv.appendChild(headerDiv);
+    productsDiv.appendChild(createBtnContainer);
+
+    const productsContainer = document.createElement("div");
+    productsContainer.className = "products-container";
+    productsContainer.id = "products-container";
+
+
+    const table = document.createElement("table");
+    table.id = "table";
+
+    const thead = document.createElement("thead");
+    const tr = document.createElement("tr");
+
+    const headers = [
+    "Product Name",
+    "Product Number",
+    "Colour",
+    "List Price",
+    "Modified Date",
+    "Actions"
+    ];
+
+    headers.forEach(text => {
+    const th = document.createElement("th");
+    th.textContent = text;
+    tr.appendChild(th);
+    });
+
+    const tableBody = document.createElement('tbody');
+    tableBody.id = "table-body"
+
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    table.appendChild(tableBody)
+    productsContainer.appendChild(table);
+
+    document.body.appendChild(productsDiv);
+    document.body.appendChild(productsContainer);
+}
+
+function deleteProductsSkeleton(){
+    const productsDiv = document.getElementById('products')
+    const productsContainer = document.getElementById('products-container')
+    if (productsDiv != null && productsContainer != null){
+        productsDiv.remove()
+        productsContainer.remove()
+    }
+}
+
+function displayProducts(){ 
+    const table = document.getElementById('table')
+    if (!table) {createProductsSkeleton()}
+    
+    clearTable()
+    clearComingSoonPage()
+    renderTable(products);
+}
+
+createProductsSkeleton()
+renderTable(products);
+
+function comingSoon(pageName){
+    clearComingSoonPage()
+    deleteProductsSkeleton()
+    const comingSoonPage = document.getElementById('coming-soon-page')
+
+    const title = document.createElement('h1')
+    title.innerText = `${pageName} page`
+    title.id = 'title'
+    const container = document.createElement('div')
+    container.id = 'container'
+    container.className = 'coming-soon-container'
+    const img = document.createElement('img')
+    img.src = 'comingsoon.png'
+    const backToProductsBtn = document.createElement('button')
+    backToProductsBtn.className = 'back-to-products-btn'
+    backToProductsBtn.innerText = 'Back To Products'
+
+    backToProductsBtn.addEventListener("click", ()=>{
+        displayProducts()
+    })
+
+    container.appendChild(img)
+    container.appendChild(backToProductsBtn)
+    comingSoonPage.appendChild(title)
+    comingSoonPage.appendChild(container)
+}
